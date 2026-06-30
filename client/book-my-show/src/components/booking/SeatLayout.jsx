@@ -1,0 +1,178 @@
+import React, { useEffect, useMemo, useState } from "react";
+
+const SeatLayout = ({ show }) => {
+  const [selectedSeats, setSelectedSeats] = useState([]);
+
+  const seatsPerRow = 10;
+
+  const rows = useMemo(() => {
+    if (!show) return [];
+
+    const totalRows = Math.ceil(show.totalSeats / seatsPerRow);
+    const alphabets = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+
+    const generatedRows = [];
+
+    let seatCount = 1;
+
+    for (let i = 0; i < totalRows; i++) {
+      const rowName = alphabets[i];
+      const currentRow = [];
+
+      for (let j = 1; j <= seatsPerRow; j++) {
+        if (seatCount > show.totalSeats) break;
+
+        currentRow.push({
+          id: `${rowName}${j}`,
+          booked: show.bookedSeats?.includes(`${rowName}${j}`),
+        });
+
+        seatCount++;
+      }
+
+      generatedRows.push({
+        row: rowName,
+        seats: currentRow,
+      });
+    }
+
+    return generatedRows;
+  }, [show]);
+
+  const toggleSeat = (seat) => {
+    if (seat.booked) return;
+
+    setSelectedSeats((prev) =>
+      prev.includes(seat.id)
+        ? prev.filter((s) => s !== seat.id)
+        : [...prev, seat.id]
+    );
+  };
+
+  if (!show) return null;
+
+  return (
+    <div className="max-w-6xl mx-auto mt-10">
+
+      {/* Screen */}
+
+      <div className="mb-14 flex flex-col items-center">
+        <div className="w-3/4 h-6 bg-gray-300 rounded-t-full shadow-lg"></div>
+
+        <p className="text-gray-500 mt-2 tracking-[6px] text-sm font-semibold">
+          SCREEN
+        </p>
+      </div>
+
+      {/* Seats */}
+
+      <div className="space-y-3">
+
+        {rows.map((row) => (
+          <div
+            key={row.row}
+            className="flex justify-center items-center gap-2"
+          >
+            <span className="w-6 font-semibold text-gray-600">
+              {row.row}
+            </span>
+
+            {row.seats.map((seat) => {
+              const selected = selectedSeats.includes(seat.id);
+
+              return (
+                <button
+                  key={seat.id}
+                  disabled={seat.booked}
+                  onClick={() => toggleSeat(seat)}
+                  className={`
+                    w-8 h-8 rounded
+                    text-xs font-semibold
+                    transition-all duration-200
+
+                    ${
+                      seat.booked
+                        ? "bg-gray-400 cursor-not-allowed text-white"
+                        : selected
+                        ? "bg-green-600 text-white"
+                        : "border border-green-600 text-green-600 hover:bg-green-50"
+                    }
+                  `}
+                >
+                  {seat.id.slice(1)}
+                </button>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+
+      {/* Legend */}
+
+      <div className="flex justify-center gap-8 mt-10">
+
+        <div className="flex items-center gap-2">
+          <div className="w-5 h-5 border border-green-600 rounded"></div>
+          <span>Available</span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <div className="w-5 h-5 bg-green-600 rounded"></div>
+          <span>Selected</span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <div className="w-5 h-5 bg-gray-400 rounded"></div>
+          <span>Booked</span>
+        </div>
+
+      </div>
+
+      {/* Summary */}
+
+      <div className="mt-12 bg-white rounded-xl shadow-md p-6">
+
+        <div className="flex justify-between items-center">
+
+          <div>
+
+            <h2 className="text-lg font-semibold">
+              Selected Seats
+            </h2>
+
+            <p className="text-gray-600 mt-2">
+              {selectedSeats.length
+                ? selectedSeats.join(", ")
+                : "No seat selected"}
+            </p>
+
+          </div>
+
+          <div className="text-right">
+
+            <h2 className="text-lg font-semibold">
+              Total
+            </h2>
+
+            <p className="text-2xl font-bold text-red-600 mt-2">
+              ₹ {selectedSeats.length * show.ticketPrice}
+            </p>
+
+          </div>
+
+        </div>
+
+        <button
+          disabled={selectedSeats.length === 0}
+          className="w-full mt-6 bg-red-600 hover:bg-red-700 disabled:bg-gray-400 text-white py-3 rounded-lg font-semibold transition"
+        >
+          Proceed to Payment
+        </button>
+
+      </div>
+
+    </div>
+  );
+};
+
+export default SeatLayout;

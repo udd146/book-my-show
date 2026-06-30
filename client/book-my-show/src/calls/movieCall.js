@@ -15,6 +15,17 @@ export const getAllMovies = async () => {
   }
 };
 
+export const getSingleMovie = async (id)=>{
+    try
+    {
+    const response = await api.get(`api/movie/getMovie/${id}`)
+    return response.data;
+    }
+    catch(e)
+    {
+
+    }
+}
 
 export const createMovie  = async (value)=>{
     try{

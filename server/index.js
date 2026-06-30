@@ -7,6 +7,8 @@ const cors =require('cors')
 const cookieParser = require('cookie-parser');
 const  movieRouter = require('./routers/movieRouter')
 const errorHandler = require('./midldewares/errorhandler')
+const theatreRouter = require('./routers/theatreRouter')
+const showRouter = require('./routers/showRouter')
 
 // const cookie = require('cookies')
  
@@ -16,11 +18,7 @@ app.use(cors({
     
 }));
 
-// app.options("*", cors({
-//     origin: "http://localhost:5173",
-//     credentials: true,
-// }));
-// app.use(cors())
+ 
 dotEnv.config()
 app.use(express.json())
 //by using credentail we are verifying server to pass the cookies
@@ -30,6 +28,8 @@ app.use(cookieParser());
 debugger
 app.use('/api/v1',userRouter)
 app.use('/api/movie',movieRouter)
+app.use('/api/theatre',theatreRouter)
+app.use('/api/shows',showRouter)
 app.use(errorHandler);
 
 app.listen(8081,(req,res)=>{

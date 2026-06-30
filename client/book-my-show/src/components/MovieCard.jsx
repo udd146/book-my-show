@@ -1,7 +1,10 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
 const MovieCard = ({ movie }) => {
-  return (
+  
+  const navigate = useNavigate()
+    return (
     <div className="w-64 bg-white rounded-xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 cursor-pointer">
       {/* Movie Poster */}
       <img
@@ -34,7 +37,9 @@ const MovieCard = ({ movie }) => {
           {new Date(movie.releaseDate).toLocaleDateString()}
         </p>
 
-        <button className="w-full mt-4 bg-[rgb(247,68,98)] text-white py-2 rounded-lg font-semibold hover:opacity-90 transition">
+        <button className="w-full mt-4 bg-[rgb(247,68,98)] text-white py-2 rounded-lg font-semibold hover:opacity-90 transition"
+        onClick={()=>navigate(`/booking/${movie._id}`)}
+        >
           Book Tickets
         </button>
       </div>
