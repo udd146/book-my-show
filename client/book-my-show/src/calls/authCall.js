@@ -42,3 +42,15 @@ export const getCurrentUser = async () =>{
     }
 }
 
+export const userLogout = async ()=>{
+    try
+    {
+        const response = await api.post('/api/v1/logout')
+        return response?.data
+    }
+    catch(e)
+    {
+     console.log(e)
+    }
+}
+

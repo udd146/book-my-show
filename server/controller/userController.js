@@ -91,6 +91,31 @@ catch(e)
 }
 }
 
+const userLogout = (req,res)=>{
+  try
+  {
+    res.clearCookie("jsonToken", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "strict",
+    });
+  
+    res.status(200).json({
+      success: true,
+      message: "Logged out successfully",
+    });
+  }
+  catch(e)
+  {
+    console.log(e)
+    res.status(500).json({
+      success: true,
+      message: "Something went wrong, user can't logout",
+    });
+  }
+ 
+}
+// router.post("/logout", );
 
 
-module.exports ={userRegister, userLogin}
+module.exports ={userRegister, userLogin,userLogout}

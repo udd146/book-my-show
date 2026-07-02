@@ -27,7 +27,7 @@ const BookShow = () => {
   return (
     <div>
        <MovieShow show={show} />
-       <SeatLayout show={show} />
+       <SeatLayout show={show} getShowDetails={getShowDetails} />
     </div>
   )
 }

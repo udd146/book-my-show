@@ -1,5 +1,5 @@
 const express = require('express')
-const {userRegister, userLogin}= require('../controller/userController')
+const {userRegister, userLogin, userLogout}= require('../controller/userController')
 const { validateUser } = require('../controller/authController')
 const userModel = require('../model/userModel')
 
@@ -8,7 +8,7 @@ const userRouter = express.Router()
 userRouter.post('/register',userRegister)
 
 userRouter.post('/login',userLogin)
-
+userRouter.post('/logout',userLogout)
 
 userRouter.get('/current-user',validateUser,async (req,res)=>{
    try
@@ -31,5 +31,7 @@ userRouter.get('/current-user',validateUser,async (req,res)=>{
    }
     
 })
+
+
 
 module.exports = {userRouter}

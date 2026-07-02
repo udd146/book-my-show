@@ -1,9 +1,13 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { createShow, updateShow } from "../../calls/showCall";
+import {useSelector} from "react-redux"
+import { createBooking } from "../../calls/userBookingCall";
 
-const SeatLayout = ({ show }) => {
+const SeatLayout = ({ show ,getShowDetails}) => {
   const [selectedSeats, setSelectedSeats] = useState([]);
-
+  const user = useSelector((state) => state.user.userData);
   const seatsPerRow = 10;
+  
 
   const rows = useMemo(() => {
     if (!show) return [];
@@ -42,6 +46,7 @@ const SeatLayout = ({ show }) => {
   const toggleSeat = (seat) => {
     if (seat.booked) return;
 
+    console.log(selectedSeats,"selected seats")
     setSelectedSeats((prev) =>
       prev.includes(seat.id)
         ? prev.filter((s) => s !== seat.id)
@@ -50,6 +55,33 @@ const SeatLayout = ({ show }) => {
   };
 
   if (!show) return null;
+
+  const updateBooking =  async()=>{
+    
+    try
+   {
+    const data = {
+      ...show,
+      bookedSeats: [...show.bookedSeats, ...selectedSeats],
+    };
+  const res1 = await updateShow(data)
+   if(res1.success)
+   {
+    const data2= {
+      user:user._id,
+      bookedSeats:selectedSeats,
+      show:show._id
+    }
+     const res2 = await createBooking(data2)
+     getShowDetails()
+   }
+   
+  }
+   catch(e)
+   {
+  console.log(e)
+   }
+  }
 
   return (
     <div className="max-w-6xl mx-auto mt-10">
@@ -165,8 +197,9 @@ const SeatLayout = ({ show }) => {
         <button
           disabled={selectedSeats.length === 0}
           className="w-full mt-6 bg-red-600 hover:bg-red-700 disabled:bg-gray-400 text-white py-3 rounded-lg font-semibold transition"
+          onClick={()=>updateBooking()}
         >
-          Proceed to Payment
+          Make Booking
         </button>
 
       </div>

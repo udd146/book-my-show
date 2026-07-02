@@ -58,5 +58,18 @@ export const getShowsByTheatre = async (id)=>{
      }
   }
 
+  export const updateShow  = async (value) => {
+   try
+   {
+      const response = await api.post(`/api/shows/updateBooking`,value)
+      return response.data
+      
+   }
+   catch(e)
+   {
+    console.log(e)
+   }
+  }
+
 
 

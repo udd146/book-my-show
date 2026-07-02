@@ -103,7 +103,28 @@ const getShows = async (req,res)=>{
     
 }
 
+const updateBooking  =  async (req,res)=>{
+   try
+   { 
+   const showId = req.body._id
+   const response = await showModel.findByIdAndUpdate(showId,req.body)
+   res.status(200).json({
+      "success":true,
+      "data":response,
+      "message":"Show updated successfully"
+   })
+   }
+   catch(e)
+   {
+      console.log(e)
+      res.status(500).json({
+          "success":false,
+          "message":"Some error happened , show does not get updated"
+       })
+    } 
+   
+}
  
 
 
-module.exports = {createShow,getShowsbyTheatre,getShows,getShowById}
+module.exports = {createShow,getShowsbyTheatre,getShows,getShowById,updateBooking}
