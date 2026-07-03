@@ -11,7 +11,7 @@ const MovieInfo = ({ movie }) => {
   if (!movie) return null;
 
   return (
-    <div className="w-full bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 text-white rounded-2xl overflow-hidden shadow-xl">
+    <div className="w-full bg-linear-to-r from-gray-900 via-gray-800 to-gray-900 text-white rounded-2xl overflow-hidden shadow-xl">
       <div className="max-w-7xl mx-auto px-8 py-10 flex flex-col md:flex-row gap-8">
 
         {/* Poster */}

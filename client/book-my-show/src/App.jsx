@@ -13,6 +13,8 @@ import BookShow from "./pages/BookShow";
 import PublicRoute from "./pages/PublicRoute";
 import ProtectedRoute from "./pages/ProtectedRoute";
 import RedirectRoute from "./pages/RedirectRoute";
+import PaymentPage from "./pages/PaymentPage";
+import CustomerBooking from "./pages/customer/CustomerBooking";
 
 
 const App = () => {
@@ -51,6 +53,12 @@ const App = () => {
          }></Route>
         <Route path="/bookingShow/:id" element={
           <ProtectedRoute> <BookShow /></ProtectedRoute>}></Route>
+           <Route path="/payment/:id" element={
+          <ProtectedRoute> <PaymentPage /></ProtectedRoute>}></Route>
+           
+           <Route path="/booking" element={
+          <ProtectedRoute role={"user"} > <CustomerBooking/></ProtectedRoute>}></Route>
+          
         <Route path="*" element={<RedirectRoute />}/>
       </Routes>
       

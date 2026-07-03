@@ -43,6 +43,7 @@ const getShowsbyTheatre = async (req,res)=>{
   }
 }
 
+ 
 const getShowById  = async (req,res)=>{
   try
   {

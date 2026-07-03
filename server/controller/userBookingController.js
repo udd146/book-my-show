@@ -22,5 +22,31 @@ const createBooking = async (req,res)=>{
   }
 }
 
+const getBooking = async (req,res)=>{
+  try
+  {
+    const userId = req.params.id
+    const data = await userBookingModel.find({user:userId}).populate({
+      path:'show',
+      populate : [{
+        path:'movie'
+      }]
+    })
+    res.status(200).json({
+      success:true,
+      data:data,
+      message:"booking fetched successfully!!"
+})
+  }
+  catch(e)
+  {
+    console.log(e)
+    res.status(500).json({
+        success:false,
+        message:"Something went wrong!!"
+  })
+  }
+}
 
-module.exports ={createBooking}
+
+module.exports ={createBooking,getBooking}

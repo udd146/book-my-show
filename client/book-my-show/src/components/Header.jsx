@@ -13,6 +13,8 @@ const Header = () => {
     useEffect(()=>{
       if(user?.role == 'admin')
         setNav('/admin')
+      else if(user?.role == 'user')
+        setNav('/booking')
       else
       setNav('/partner')
     },[])
@@ -45,7 +47,7 @@ const Header = () => {
         </div>
 
         {/* Search Bar */}
-        <div className="flex items-center bg-white rounded-full px-4 py-2 w-[420px] shadow-md">
+        <div className="flex items-center bg-white rounded-full px-4 py-2 w-105 shadow-md">
           <Search className="text-gray-500 w-5 h-5" />
           <input
             type="text"

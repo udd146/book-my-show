@@ -10,6 +10,7 @@ const errorHandler = require('./midldewares/errorhandler')
 const theatreRouter = require('./routers/theatreRouter')
 const showRouter = require('./routers/showRouter')
 const userBookingRouter = require('./routers/userBookingRouter')
+const seatLockRouter = require('./routers/seatLockRouter')
 
 // const cookie = require('cookies')
  
@@ -32,6 +33,7 @@ app.use('/api/movie',movieRouter)
 app.use('/api/theatre',theatreRouter)
 app.use('/api/shows',showRouter)
 app.use('/api/userBooking',userBookingRouter)
+app.use('/api/lockSeat',seatLockRouter)
 
 app.use(errorHandler);
 

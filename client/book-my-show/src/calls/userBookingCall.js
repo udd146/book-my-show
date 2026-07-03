@@ -19,3 +19,16 @@ export const createBooking = async (value)=>{
 }
 
 
+export const getBooking = async (id)=>{
+  try
+  {
+    const response = await api.get(`/api/userBooking/getBooking/${id}`)
+    return response.data
+  }
+  catch(e)
+  {
+     console.log(e)
+  } 
+ }
+
+
